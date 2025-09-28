@@ -1,11 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reverse String</title>    
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invertir texto en tiempo real</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      margin: 0; padding: 2rem; line-height: 1.5;
+      display: grid; place-items: start center; min-height: 100dvh;
+      background: conic-gradient(from 180deg at 50% 50%, #fff0 0 25%, #0001 0 50%, #fff0 0 75%, #0001 0) 0 0/28px 28px;
+    }
+    .card {
+      width: min(720px, 100%);
+      background: rgba(255,255,255,.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid #00000014;
+      border-radius: 16px;
+      padding: 1.25rem 1.25rem 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    label { display:block; font-weight: 600; margin-bottom: .25rem; }
+    input[type="text"]{
+      width: 95%; font-size: 1rem; padding: .75rem .9rem;
+      border: 1px solid #0000002a; border-radius: 12px; outline: none;
+    }
+    input[type="text"]:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px #4f46e533; }
+    .hint { font-size: .9rem; color: #555; margin-top: .4rem; }
+    .result {
+      margin-top: 1rem; padding: .9rem 1rem;
+      border-radius: 12px; border: 1px dashed #4f46e5; background: #4f46e50d;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      word-break: break-word;
+    }
+    /* Oculto por defecto; se muestra cuando se cumpla la condición en JS */
+    #resultContainer[hidden] { display: none; }
+  </style>
 </head>
 <body>
-<script src="script.js"></script>
+  <main class="card">
+    <label for="textInput">Escribe tu texto</label>
+    <input id="textInput" type="text" placeholder="Ejemplo: AI4Devs" autocomplete="off" />
+    <p class="hint">El resultado invertido aparecerá cuando el texto tenga más de 3 caracteres.</p>
+
+    <!-- Oculto por defecto -->
+    <div id="resultContainer" class="result" hidden aria-live="polite">
+      <strong>Invertido:</strong> <span id="result"></span>
+    </div>
+  </main>
+
+  <!-- Solo se referencia el JS aquí -->
+  <script src="script.js"></script>
 </body>
 </html>
